@@ -102,21 +102,55 @@ static BOOL PatternMatches(const BYTE *bytes,const BYTE *pattern,const BYTE *mas
     return TRUE;
 }
 static BYTE *RelativeTarget(const BYTE *instruction){INT32 displacement;memcpy(&displacement,instruction+1,4);return (BYTE*)((INT64)(UINT_PTR)instruction+5+displacement);}
-static BYTE *FindUnique(BYTE *base,IMAGE_NT_HEADERS64 *nt,const HookSpec *spec){
-    IMAGE_SECTION_HEADER *sections=IMAGE_FIRST_SECTION(nt);BYTE *found=NULL;
+static BYTE *HookTarget(const HookSpec *spec,BYTE *window){
+    BYTE *call=window+spec->offset;
+    if(spec->entry){
+        static const BYTE stolen[5]={0x48,0x89,0x5C,0x24,0x08};
+        BYTE *tail=window+spec->length-5;
+        if(!Equal(call,stolen,sizeof(stolen))||tail[0]!=0xE9)return NULL;
+        return RelativeTarget(tail);
+    }
+    return call[0]==0xE8?RelativeTarget(call):NULL;
+}
+static BOOL FindUnique(BYTE *base,IMAGE_NT_HEADERS64 *nt,const HookSpec *spec,Hook *hook){
+    if(spec->length>sizeof(hook->original)||spec->length<5||spec->offset>spec->length-5||
+       (spec->entry&&spec->length<10)||spec->targetGroup>=TARGET_GROUP_COUNT)return FALSE;
+    const TargetGroup *group=&g_targetGroups[spec->targetGroup];
+    IMAGE_SECTION_HEADER *sections=IMAGE_FIRST_SECTION(nt);
+    BOOL matchedBytes=FALSE;
     for(unsigned s=0;s<nt->FileHeader.NumberOfSections;s++){
         IMAGE_SECTION_HEADER *section=&sections[s];
         if(!(section->Characteristics&IMAGE_SCN_MEM_EXECUTE))continue;
         SIZE_T size=section->Misc.VirtualSize>section->SizeOfRawData?section->Misc.VirtualSize:section->SizeOfRawData;
-        if((U64)section->VirtualAddress+size>nt->OptionalHeader.SizeOfImage)return NULL;
+        if((U64)section->VirtualAddress+size>nt->OptionalHeader.SizeOfImage)return FALSE;
         BYTE *start=base+section->VirtualAddress;
         for(SIZE_T at=0;at+spec->length<=size;at++){
             if(spec->mask[0]&&start[at]!=spec->pattern[0])continue;
-            SIZE_T j;for(j=1;j<spec->length;j++)if(spec->mask[j]&&start[at+j]!=spec->pattern[j])break;
-            if(j==spec->length){if(found)return NULL;found=start+at;}
+            BYTE *window=start+at;
+            if(!PatternMatches(window,spec->pattern,spec->mask,spec->length))continue;
+            matchedBytes=TRUE;
+            BYTE *target=HookTarget(spec,window);
+            if(!PointerRange(base,nt,target,group->length,IMAGE_SCN_MEM_EXECUTE,0)||
+               !PatternMatches(target,group->pattern,group->mask,group->length))continue;
+            if(hook->window){
+                ProxyLog("F5 rejected: %s has multiple signature matches with the expected helper.",spec->name);
+                return FALSE;
+            }
+            hook->window=window;
+            hook->nativeTarget=target;
         }
     }
-    return found;
+    if(!hook->window){
+        ProxyLog(matchedBytes?"F5 rejected: %s signature matched, but no destination matches helper %s.":"F5 rejected: %s signature not found (expected helper %s).",
+                 spec->name,group->name);
+        return FALSE;
+    }
+    hook->call=hook->window+spec->offset;
+    hook->length=spec->length;
+    hook->offset=spec->offset;
+    memcpy(hook->original,hook->window,hook->length);
+    memcpy(hook->patched,hook->original,hook->length);
+    return TRUE;
 }
 static BOOL LocalLayout(U64 registryAddress,U64 localRef,U64 playerVtable,U64 horseVtable){
     U64 registry=Q(registryAddress,0);if(!registry)return FALSE;
@@ -220,20 +254,7 @@ static BYTE *AllocateNear(BYTE *base,SIZE_T size){
 static BOOL Discover(BYTE *base,IMAGE_NT_HEADERS64 *nt,Hook temporary[HOOK_COUNT],U64 bindings[2],U64 vtables[RTTI_CLASS_COUNT]){
     ZeroMemory(temporary,HOOK_COUNT*sizeof(*temporary));
     for(unsigned i=0;i<HOOK_COUNT;i++){
-        const HookSpec *spec=&g_specs[i];BYTE *window=FindUnique(base,nt,spec);
-        if(!window||spec->length>256){ProxyLog("F5 rejected: %s signature missing/ambiguous. Disable all CE visibility entries first.",spec->name);return FALSE;}
-        BYTE *call=window+spec->offset;INT32 relative;
-        BYTE *target;
-        if(spec->entry){
-            static const BYTE stolen[5]={0x48,0x89,0x5C,0x24,0x08};
-            if(spec->length<10||!Equal(call,stolen,5)||window[spec->length-5]!=0xE9)return FALSE;
-            memcpy(&relative,window+spec->length-4,4);target=window+spec->length+relative;
-        }else{memcpy(&relative,call+1,4);target=call+5+relative;}
-        if((!spec->entry&&call[0]!=0xE8)||!PointerRange(base,nt,target,1,IMAGE_SCN_MEM_EXECUTE,0)){
-            ProxyLog("F5 rejected: %s does not resolve to executable game code.",spec->name);return FALSE;
-        }
-        temporary[i].window=window;temporary[i].call=call;temporary[i].nativeTarget=target;temporary[i].length=spec->length;temporary[i].offset=spec->offset;
-        memcpy(temporary[i].original,window,spec->length);memcpy(temporary[i].patched,window,spec->length);
+        if(!FindUnique(base,nt,&g_specs[i],&temporary[i]))return FALSE;
     }
     return ResolveTargetsAndBindings(base,nt,temporary,bindings)&&ResolveVtables(base,nt,vtables);
 }

@@ -8,7 +8,9 @@ GitHub Actions is disabled at the user's explicit request. Preserve .github/work
 
 docs/IMPLEMENTATION_STATUS.md is the final request-by-request source/delivery audit. Keep it current when changing category scope, presets, adapters or update compatibility. It distinguishes implemented features from live validation and from unsupported arbitrary future layouts/loaders.
 
-This is the standalone Windows x64 CMake source for SSO Visibility 1.3.0: OpenGL proxy, ReShade addon, InitializeASI and explicit DLL adapters share one core. Start with README-DEVELOPERS.md, docs/ARCHITECTURE.md, docs/LOADER_ADAPTERS.md and docs/JOURNAL.md. The historical reverse-engineering handoffs are retained in docs/; old workspace paths and DLL addresses there are not current build metadata.
+This is the standalone Windows x64 CMake source for SSO Visibility 1.3.1. OpenGL proxy, ReShade addon, InitializeASI and explicit DLL adapters share one core. Start with README-DEVELOPERS.md, docs/ARCHITECTURE.md, docs/LOADER_ADAPTERS.md and docs/JOURNAL.md. The historical reverse-engineering handoffs are retained in docs/.
+
+The client 649 horse signature repair is documented in docs/updates/2026-12-02-client-649.md. The production resolver passes offline discovery on archived clients 647.349716 and 649.353738. The user confirmed the OpenGL build works in the live 649 client. Use both archives when checking future changes.
 
 Current user defaults: preset8 selects only remote riders, horses and pets, with master off until F5 or preset selection. Preset0 is immutable all14 supported filters; 0–4 aggressive, 5–9 guarded, preset9 riders/horses only. Preserve these defaults and F5/F6/F7 semantics. New particle entry must retain child dispatch and replay the exact stolen instruction on native passthrough. Config is368 bytes,14 categories,21 ordered hooks; old metadata is incompatible.
 

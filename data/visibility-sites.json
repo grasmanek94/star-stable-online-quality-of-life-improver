@@ -10,12 +10,13 @@
     "target_group": "player_visibility"
   },
   "horse": {
-    "rva": "0x1dcaa5",
-    "patch_offset": 7,
+    "rva": "0x1dca9c",
+    "patch_offset": 16,
     "patch_rva": "0x1dcaac",
     "target_rva": "0x1e0fa0",
-    "window": "4C 8D BE E8 0A 00 00 E8 EF 44 00 00 84 C0 74 58 33 D2 48 8B CE E8 D1 DE EE FF 25 FF FF FF F3 33 D2 44 8B C0 48 8B CE E8 8F EE EE FF F3 41 0F 10",
-    "pattern": "4C 8D BE E8 0A 00 00 E8 ?? ?? ?? ?? 84 C0 74 ?? 33 D2 48 8B CE E8 ?? ?? ?? ?? 25 FF FF FF F3 33 D2 44 8B C0 48 8B CE E8 ?? ?? ?? ?? F3 41 0F 10",
+    "window": "48 8B CE 89 44 24 30 8B D8 4C 8D BE E8 0A 00 00 E8 EF 44 00 00 84 C0 74 58 33 D2 48 8B CE E8 D1 DE EE FF 25 FF FF FF F3 33 D2 44 8B C0 48 8B CE E8 8F EE EE FF F3 41 0F 10 0F",
+    "pattern": "48 8B CE 89 44 24 ?? 8B D8 4C 8D BE ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 74 ?? 33 D2 48 8B CE E8 ?? ?? ?? ?? 25 FF FF FF F3 33 D2 44 8B C0 48 8B CE E8 ?? ?? ?? ?? F3 41 0F 10 0F",
+    "pattern_note": "Keep RCX=RSI and the native result/control flow. Mask the stack spill and fade-field LEA displacements because the wrapper uses neither operand. The LEA displacement changed from 0xAE8 in client 647 to 0xAF0 in 649.",
     "patch_length": 5,
     "target_group": "horse_visibility"
   },

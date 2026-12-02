@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "recorded_utc": "2026-11-18T22:44:09.498876+00:00",
+  "version": "1.3.1",
+  "recorded_utc": "2026-12-02T18:09:04.330884+00:00",
   "location": "linked repository working tree",
   "builds": [
     {
@@ -8,7 +8,7 @@
       "preset": "vs2026-x64",
       "configuration": "Release",
       "module": "opengl32.dll",
-      "dll_sha256": "4dba46c7ef5625b709a0ccf938c3b8df7d3af0d04b49b59a9e45e61657ed07bf",
+      "dll_sha256": "fc048698d1a6e53431d5aa6021395515aaba456f313e3d5337ce79f9a3c93475",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
@@ -26,26 +26,26 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 12,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "b5c14b493d0a61250d373167a0a98f4fb58d744eaaf07f5ab12924c4c8fd1e66",
-      "junit_sha256": "cf075c17c043717d8bd3f82222e4028487ee6b7ce650f6075dbae26bbb281a0a",
-      "log_sha256": "6a36fce2ea917e77f0a82ac4ffff9704cf00de5061270537c5f9be3d8f2aeaa4"
+      "pe_metadata_sha256": "38a35b7b174bcdd59e36c075d54a703b864542c16552a51cb4d77a6803590f6b",
+      "junit_sha256": "2053ae295cfaa288009d83c7f8b5b83260d0e1c82dc195507127b5eb686b8325",
+      "log_sha256": "da88dd065e0df5c3c2a5c6c5ded50429df88d2fceb9e42892188eb328e6176be"
     },
     {
       "loader": "PROXY",
       "preset": "vs2026-x64",
       "configuration": "Debug",
       "module": "opengl32.dll",
-      "dll_sha256": "190faad2d9046abd7d68b85f83a7875bf12a0cc2c4a689f3101285102715e13a",
+      "dll_sha256": "736987bbb4a0826069c2fa5916e8c25c20e291b3c0b21f3b95ace9016d294e66",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
       ],
-      "config_rva": "0x13a4a0",
+      "config_rva": "0x13a4e0",
       "config_size": 368,
       "hooks": 21,
       "categories": 14,
@@ -58,21 +58,21 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 12,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "0d4c7a2dc1c5fa061a1d3e3fe4c94a0a613aba4670c4181af5191a68fab068e2",
-      "junit_sha256": "b318d1685ea1a67baea4872eafc9a5dcac1827ae9eeaa0abb4a20a81c1389fd6",
-      "log_sha256": "6e603f2ccac3762e36679530e08d8cab3396abf867c6a7ab941467372ccfe1b3"
+      "pe_metadata_sha256": "aae251824695c1faf05ea96595ef4bd5ecf1106f2c8c768eeefb735d3dde4862",
+      "junit_sha256": "6f4b402dead5ef96377a2863f8715e6525e7c87e496b7e3097860ee6ec290c8f",
+      "log_sha256": "abdf7ea6326d4bc3c485dbe0153528aaf8ba7c4b7eaa4c0f9e677b0629a7e436"
     },
     {
       "loader": "PROXY",
       "preset": "vs2026-x64",
       "configuration": "RelWithDebInfo",
       "module": "opengl32.dll",
-      "dll_sha256": "c224827b5a3bc54d4c7cd8becd2bb9ab925f26df07ee4b0d2cd66bd74c745f36",
+      "dll_sha256": "916a26ca81e41e24bc14c8a3887a08df45e76647986590cf35c533d6c77d1357",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
@@ -90,21 +90,21 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 12,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "5737a144a9f77915a0909cf71b4fd3ce5bf2ac46fe0f5003d8577850ff18dee1",
-      "junit_sha256": "ead4e7d429794b82706d56e1c39ad2d575500fa9b28ee60bf3dedf0d5469ff1a",
-      "log_sha256": "10a1f940a03b5a09af63b8a170ba959e10d05c5a6bdc89b53966369224690236"
+      "pe_metadata_sha256": "2a3df4890e46822f1e409ce4eaedab6f1b2f94d66aa0366a0373a78974b773d8",
+      "junit_sha256": "5c01b8ab35c740776fe0d812455d644002cf874737dc10c40dc43ba9f3805b37",
+      "log_sha256": "e672b3485cb3f4fb9c99ad27abe8c024804c24996c223c3192caf466eb664af6"
     },
     {
       "loader": "RESHADE",
       "preset": "vs2026-x64-reshade",
       "configuration": "Release",
       "module": "SSOVisibility.addon64",
-      "dll_sha256": "24450965b19ccb7a9ec670ebcf2a52d98864aabb062219ffa0a8b3e684dcad40",
+      "dll_sha256": "bd3da4bff0eb886da48a4f68f834436ad1ecb6ae3e5f3584b7bca95a75a44ec2",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
@@ -122,26 +122,26 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 0,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "0063b778aab2f255297cc8bd5a60b1ed8d7b20fc77446f51de539d7ac45bc614",
-      "junit_sha256": "925278b31015e2d3dbe9c6f82b3585343e79bd0f5f04039ca3af02ffd8ab0c7b",
-      "log_sha256": "1e5a40c5dd097f5045fa168fc513702920ce672d8e73935a58536541df61dbea"
+      "pe_metadata_sha256": "1ea80350cea9d229f372a01bb4d414c7076a496c867f52d289f4503509f1d72b",
+      "junit_sha256": "fe1cc03127acfeabeeed8f54c33d7b48a34dcaba8c2f0a66397c3a749bf26384",
+      "log_sha256": "6bf469318313b3ba5f1738807799aed7b367df684f5e86a42d33a8f8d1c67edb"
     },
     {
       "loader": "RESHADE",
       "preset": "vs2026-x64-reshade",
       "configuration": "Debug",
       "module": "SSOVisibility.addon64",
-      "dll_sha256": "ed2ab096b96e78ba9a408ca449b266be7e333ac05620731194b5ed1b75c7eaf1",
+      "dll_sha256": "0501542e0536c3c3c0d2c2f9fcdfb5585c0131261dcdd399743e39a2f77317e9",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
       ],
-      "config_rva": "0x1224a0",
+      "config_rva": "0x1224e0",
       "config_size": 368,
       "hooks": 21,
       "categories": 14,
@@ -154,21 +154,21 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 0,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "07e8bac0fb248180098dd357459d388d1e5f6a479d87a185b43715faf30f6184",
-      "junit_sha256": "927efcc63bee901e69d07a467d7545c79afdcfb6f9cb3092819bf25bb302a3ad",
-      "log_sha256": "e43a7f0fbfa657bb0b475d0a0b95e48c2c8964116c6605658365621596e08f92"
+      "pe_metadata_sha256": "e03066ee9aa30f6dcd06eb8836204b3cf498fda55277954d7c2442873e7b91d0",
+      "junit_sha256": "12744a44965dbfe1451827903395fe76264c5f217e9b6dc82af01db884656148",
+      "log_sha256": "1f211e59dd3223e8cdfc631c86d18bfd4f88ca82d49983a71c8d027cd0d6d724"
     },
     {
       "loader": "ASI",
       "preset": "vs2026-x64-asi",
       "configuration": "Release",
       "module": "SSOVisibility.asi",
-      "dll_sha256": "73a53f48b13e8c04a579f914ce57324ae7a2d603994cbe6a95d11453e8ef5cfd",
+      "dll_sha256": "561809304827f9633291e9414b11bfe41390d1482cf4fec137f8d4efd82138e0",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
@@ -186,21 +186,21 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 0,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "2a10f68ff3052dd97aed4d70a2b72f6d893e7716651ab47bbe48eabfb83bc118",
-      "junit_sha256": "4d8615d4710c6b3d13189b605ac41865acec79f16af6fa7ffc57777cd12c8602",
-      "log_sha256": "928647ed0a784c172f006126c3367e501303f63fa094d681116b40cef10843a9"
+      "pe_metadata_sha256": "e77aca54c84b648592655c2d3225af09bc26112f7878aec5e75703254f7c8a27",
+      "junit_sha256": "e6a62b26d36efba335d605db45eee4439f9547c1c5bcfe750e61e2251bf8503b",
+      "log_sha256": "79b834dea9b5ba1cdd2ec23953e2cff84220685ce7dd565cf79b2ab618c13647"
     },
     {
       "loader": "PLUGIN",
       "preset": "vs2026-x64-plugin",
       "configuration": "Release",
       "module": "SSOVisibility.dll",
-      "dll_sha256": "b12cf50c5c48b559fa56481efb5f14a651f7e7df61e55152e07baba3e7ca82fa",
+      "dll_sha256": "229a252e105a12f5c624879dfda3eba8f5dc65387b244eb2269c817dbaf76f0c",
       "imports": [
         "KERNEL32.dll",
         "USER32.dll"
@@ -218,14 +218,14 @@
         "presets",
         "runtime"
       ],
-      "runtime_scenarios": 27,
+      "runtime_scenarios": 28,
       "classifier_cases": 113,
       "compiled_wrapper_cases": 168,
       "compiled_forwarder_cases": 0,
       "pe_metadata_images": 5,
-      "pe_metadata_sha256": "3d758b8bbf342b8c421f51ad5f3109bb07bf4972c4fada50297783218f44aa20",
-      "junit_sha256": "f6a40d815f3de27703ce4fdbc20feb242996d44cde403c2a1351224a3a457181",
-      "log_sha256": "fc9e857d1b2391cf824e044d3f19d59f0950af2b2709424419aa122c2029b765"
+      "pe_metadata_sha256": "ede27a3cc988767817d7ba7c36f70b150a6ab2c04a48eb4e4857e4ec50dad42e",
+      "junit_sha256": "0217af1eba784086b67f1c7c0a7255f95266f5a2dfcc8f3d8d7c26800a111d89",
+      "log_sha256": "3c67b44f5b1c91f90223fa70047f9f0dd78544598c214eeb4725f98dc0bf27ea"
     }
   ],
   "native_input_hashes": {
@@ -235,14 +235,14 @@
     "src/presets.c": "50263033d535bd16a001ba8a15b839e569a9eb9a350d0e2dd43ee91107820bc6",
     "src/proxy_main.c": "d0a5796f1b87613154be21f775e4a7260d7be8f5d71b09df6249b737ef923524",
     "src/visibility/classifier.inc": "7d9c2c111ce646d09f980e8a0deb2167b69166f9ed0fc83656d6b12130c6ef53",
-    "src/visibility/visibility_runtime.c": "e0ce3f065b0d351a3ebe1a23355a8ea7889194b7f599a22ae79d99c658e3ac3a",
+    "src/visibility/visibility_runtime.c": "25c4a92c3cd64d2de175625eb587f1e4c48568911717c308bf5a23fe5b8d96a5",
     "include/sso_proxy/host.h": "9296192f33c6a95bc5bdcf7b25ab67918a0bcd617ec835361a340624e30dd836",
     "include/sso_proxy/presets.h": "3984b004b206d9593bd018ba44832560be10a818f57ce2729026a855aa4166db",
     "include/sso_proxy/proxy_internal.h": "87b2bc2dd408622acfd9c7d0dd883f71c2d25b6053f6b5698e787b680d07cf8d",
-    "generated/fixture_windows.inc": "86de00b960b625731c38e07d92943449debf24000d80f2bff41f71327c9e2282",
+    "generated/fixture_windows.inc": "d2acd8e7a8d93507815529ee0a71205c6ee8e01100c4f77f04f0b6e6fbdc7629",
     "generated/gl_exports.inc": "e57095a9841776aa1e70b9ed68225cb3e45c84f88a0841cbd46cda755b94f288",
     "generated/gl_forwarders.asm": "f7c706a3f4d0f62b4417517a091aa7d6f278ad5aa821a2344ad990943e5f87c6",
-    "generated/hook_specs.inc": "338d27707afc51ddd501aa598b47e5f82f2f6169889e23490035da58622e826f",
+    "generated/hook_specs.inc": "31e7981fc949b57ca204410e4737059c606df4b65442a43d967998473b9d8844",
     "generated/layout_specs.inc": "fc41dffa72ba83b89f68269239f3b73887577be364313ad1c91464836cbefed2",
     "generated/opengl32.def": "bfd9ed6c5dc0730f9122a8e93d133755d81ccdb3754a0ef55b101db231e8fcf1",
     "generated/particle_policy.inc": "517b3ea88f7de44cc27a3a1a44078d0b2b2eed2ec17bbfc07c13ee3423e043b8",
@@ -250,14 +250,14 @@
     "data/opengl-exports.json": "481e28751c672523169989f8d0d630d7494227a855191f865421f73478539a75",
     "data/particle-policy.json": "f059c9da0d84e669422433d0507237dfe2442a7170cfe45cb52cc68ee621b580",
     "data/runtime-layout.json": "41d3211dd6dae4a31534d334c1cf31961e03c52b4f4d534d6abf049868217eb7",
-    "data/visibility-sites.json": "84cef1ef954584fd4f3b42aa7355b2fa462e0778d5beeadfecbbaa3e106a3b6e",
-    "config/SSOVisibility.ini": "83130982461352c421dbce20c5118c3e65a1ab0c5942fcea251b61b66b236728",
+    "data/visibility-sites.json": "c62921c8f6f41b7e6d0c970831a2491c904f59aeca5b55ba8688d0cb464bed9a",
+    "config/SSOVisibility.ini": "e3f86877053341fde51bf7679cc336e7854e8d6f113cb94167a009767b61f20a",
     "cmake/CompilerOptions.cmake": "16e5a7d9db12bfd44bea7783a4a2417ce84c4d493984f1eab86fae9c7ec45f5b",
     "cmake/CopyDefaultConfig.cmake": "098823095cbf56a7f26dbce0214efe6d140fcb8cf5e0d55be62967155ccf38ac",
     "cmake/GenerateVersionResource.cmake": "e1f5f43e14eb5eb281742242b34997afb539fd6233f0dbb9a2545e5137f6e68b",
     "cmake/version.rc.in": "192abd789a277e065bb63ce3bf7e34207b4d4a19380f54b9d1591e1cb1922595",
     "cmake/VersionResources.cmake": "ce654dd778513a34a3716ec33453e0a3ff2db3aa8d503592e4a4005c98754257",
-    "CMakeLists.txt": "6bcfb011c514a383f596e31604b238bf072641a42332ef03ab12e64af84a6f4c",
+    "CMakeLists.txt": "500817b29550d3c13368d89adb9c098640532a4f2bacb3441461d5866cae63c5",
     "CMakePresets.json": "d411e5c009293d10acb7b37b0aef089b75a844940feccd7302e855bae095f3b1"
   },
   "native_input_hash_format": "SHA256 after CRLF-to-LF normalization; PE/report hashes use raw bytes",

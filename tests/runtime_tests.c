@@ -88,8 +88,19 @@ int wmain(int argc,wchar_t **argv){
     INT32 invalidDisplacement=(INT32)(0x1000-localBinding->referenceSourceRva-localBinding->instructionEnd);
     memcpy(localCode+localBinding->displacementOffset,&invalidDisplacement,4);
     assert(!VisibilityEnable((HMODULE)image));memcpy(localCode+localBinding->displacementOffset,&localDisplacement,4);AssertOriginal(image);passed++;
-    BYTE *duplicate=image+0x700000;memcpy(duplicate,rider,fixture_windows[0].length);
-    assert(!VisibilityEnable((HMODULE)image));ZeroMemory(duplicate,fixture_windows[0].length);AssertOriginal(image);passed++;
+    const Fixture *horseSite=&fixture_windows[1];
+    BYTE *horseWindow=image+horseSite->rva;
+    /* The 649 build moved the horse fade field used by the surrounding code. */
+    D(horseWindow,horseSite->offset-4,0xAF0);
+    memcpy(expectedWindows[1],horseWindow,horseSite->length);
+    BYTE *duplicate=image+0x700000;
+    memcpy(duplicate,horseWindow,horseSite->length);
+    BYTE *duplicateCall=duplicate+horseSite->offset;
+    D(duplicateCall,1,(DWORD)((image+g_targetGroups[1].referenceRva)-(duplicateCall+5)));
+    assert(!VisibilityEnable((HMODULE)image));AssertOriginal(image);passed++;
+    /* The same caller bytes aimed at a different helper do not create ambiguity. */
+    D(duplicateCall,1,(DWORD)((image+g_targetGroups[0].referenceRva)-(duplicateCall+5)));
+    BYTE decoyBytes[5];memcpy(decoyBytes,duplicateCall,sizeof(decoyBytes));
     BYTE *extraTable=image+0x1202000;Q(extraTable,0,(UINT_PTR)image+0x1200000);
     for(unsigned i=0;i<15;i++)Q(extraTable,8+i*8,(UINT_PTR)image+0x1000);
     assert(!VisibilityEnable((HMODULE)image));ZeroMemory(extraTable,16*8);AssertOriginal(image);passed++;
@@ -99,6 +110,8 @@ int wmain(int argc,wchar_t **argv){
     /* A changed timestamp/image size is accepted when layout/ownership/AOBs validate. */
     nt->FileHeader.TimeDateStamp=0x6AF719CF;nt->OptionalHeader.SizeOfImage=0x014B0000;
     assert(VisibilityEnable((HMODULE)image));assert(config[0]==1&&VisibilityTestInstalled());
+    assert(VisibilityTestCall(1)==horseWindow+horseSite->offset);
+    assert(memcmp(duplicateCall,decoyBytes,sizeof(decoyBytes))==0);passed++;
     assert(g_originals[20]==image+0x600000);assert(*(UINT_PTR*)(config+72)==(UINT_PTR)image+g_bindings[0].referenceTargetRva+layoutShift);passed++;
     assert(VisibilityTestHookCount()==21);for(unsigned i=0;i<21;i++){BYTE *p=VisibilityTestCall(i);assert(p[0]==(i==18?0xE9:0xE8));assert(memcmp(p,fixture_windows[i].bytes+fixture_windows[i].offset,5)!=0);}passed++;
     LONG before=beats;for(unsigned wait=0;beats==before&&wait<200;wait++)Sleep(10);
